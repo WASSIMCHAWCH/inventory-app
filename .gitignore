@@ -1,0 +1,34 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Logs
+logs
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Build output
+build/
+dist/
+.cache/
+
+# Backup & database dumps
+*.sql
+*.bak
+backup/
+*.dump
+
+# IDE / OS files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,81 @@
+/* Logo */
+.navbar-brand img {
+  height: 50px;
+  width: auto;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #EBF2FA !important; /* Blue */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding-bottom: 15px;
+}
+
+/* Navbar links */
+.navbar-nav {
+  font-size: 1.1rem;
+}
+
+/* Hover effect for nav links */
+.nav-link:hover {
+  color: #18e0e0 !important;
+}
+
+/* Centering the links in navbar */
+.navbar-collapse {
+  text-align: center;
+}
+
+/* Adding spacing between items */
+.nav-item {
+  margin: 0 15px;
+}
+
+/* Navbar items on mobile (centered) */
+.navbar-nav .nav-link {
+  padding: 10px 20px;
+}
+
+
+.logout-btn:hover {
+  background-color: #1247f7e0;
+}
+
+
+ .logout-btn {
+  background-color: #ec1a95e7;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.user-info span {
+  font-weight: bold;
+  color: #333;
+}
+
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espacement entre le nom et le bouton */
+}
+
+
+
+
+/* For mobile view */
+@media (max-width: 992px) {
+  .navbar-nav {
+    text-align: center;
+  }
+  .nav-item {
+    margin-bottom: 10px;
+  }
+}
+
+

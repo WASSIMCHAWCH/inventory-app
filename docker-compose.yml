@@ -1,0 +1,66 @@
+services:
+  frontend:
+    build:
+      context: ./mag
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://10.196.0.239:5000
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "0.0.0.0:5000:5000"  # Allow access from any device
+    environment:
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=
+      - DB_NAME=gestion_articles
+    depends_on:
+      - db
+    networks:
+      - app-network
+      
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: gestion_articles
+      MYSQL_ROOT_PASSWORD: ""
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_ROOT_HOST: "%"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./gestion_articles.sql:/docker-entrypoint-initdb.d/mag2-db-dump.sql
+    networks:
+      - app-network
+    ports:
+      - "0.0.0.0:3306:3306"  # Allow remote access to MySQL
+
+volumes:
+  db_data:
+
+networks:
+  app-network:
+    driver: bridge
+
+
+
+
+
+
+
+
+
+
+
+
+
+
